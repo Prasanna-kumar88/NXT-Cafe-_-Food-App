@@ -103,22 +103,3 @@ npm start
 ```text
 http://localhost:3000
 ```
-
-## 📱 Responsive Interface
-
-The application supports:
-- Desktop screens
-- Tablets
-- Mobile devices
-
-## 📤 Submission
-
-**CCBP Submission Command:**
-
-```bash
-ccbp submit RJSCPAAIBV
-```
-
-**GitHub Repository:** YOUR_GITHUB_REPOSITORY_URL
-
-**Live Website:** YOUR_DEPLOYED_WE
