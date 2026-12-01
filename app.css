@@ -1,0 +1,323 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.restaurant-app {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+/* Header */
+
+.header {
+  height: 58px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #dddddd;
+}
+
+.header h1 {
+  font-size: 21px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.orders-button {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.cart-icon {
+  position: relative;
+  font-size: 25px;
+}
+
+.cart-icon span {
+  position: absolute;
+  top: -8px;
+  right: -9px;
+  background-color: tomato;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Category Tabs */
+
+.category-tabs {
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  white-space: nowrap;
+  border-bottom: 1px solid #dddddd;
+  scrollbar-width: none;
+}
+
+.category-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.category-tab {
+  flex: 1 0 auto;
+  min-width: 180px;
+  height: 55px;
+  border: none;
+  background-color: white;
+  font-size: 15px;
+  padding: 0 22px;
+  color: #222222;
+}
+
+.category-tab.active {
+  color: #e74c4c;
+  font-weight: 600;
+  border-bottom: 2px solid #e74c4c;
+}
+
+/* Menu */
+
+.menu-container {
+  padding: 8px;
+}
+
+.dish-card {
+  width: 100%;
+  min-height: 170px;
+  margin-bottom: 10px;
+  padding: 12px 10px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px #dddddd;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 130px 140px;
+  align-items: center;
+  gap: 12px;
+}
+
+.dish-details {
+  align-self: stretch;
+  min-width: 0;
+}
+
+.dish-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dish-heading h2 {
+  font-size: 17px;
+  margin: 0;
+  font-weight: 650;
+}
+
+.food-type {
+  width: 27px;
+  height: 27px;
+  border: 1px solid;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.food-type.veg {
+  border-color: #008f45;
+}
+
+.food-type.non-veg {
+  border-color: #a52a2a;
+}
+
+.food-dot {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+}
+
+.veg .food-dot {
+  background-color: #008f45;
+}
+
+.non-veg .food-dot {
+  background-color: #a52a2a;
+}
+
+.dish-price {
+  margin: 8px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dish-description {
+  color: #999999;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+
+.quantity-control {
+  width: 112px;
+  height: 37px;
+  margin-top: 8px;
+  border-radius: 22px;
+  background-color: #278b12;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  color: white;
+}
+
+.quantity-control button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 24px;
+  font-weight: 600;
+  padding: 0 7px;
+}
+
+.quantity-control span {
+  font-size: 14px;
+}
+
+.customization {
+  color: #7444ff;
+  font-size: 14px;
+  margin: 10px 0 0;
+}
+
+.unavailable {
+  color: #ff4444;
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.dish-calories {
+  color: #ff9800;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.dish-image {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+/* Loading and Error */
+
+.status-message {
+  text-align: center;
+  margin-top: 50px;
+  font-size: 18px;
+}
+
+.status-message.error {
+  color: red;
+}
+
+/* Mobile Responsive */
+
+@media screen and (max-width: 600px) {
+  .header {
+    padding: 0 12px;
+  }
+
+  .header h1 {
+    font-size: 17px;
+  }
+
+  .orders-button {
+    font-size: 13px;
+  }
+
+  .category-tab {
+    min-width: 145px;
+    font-size: 13px;
+    height: 48px;
+  }
+
+  .menu-container {
+    padding: 6px;
+  }
+
+  .dish-card {
+    grid-template-columns: minmax(0, 1fr) 85px;
+    gap: 8px;
+    min-height: 145px;
+    padding: 10px 7px;
+  }
+
+  .dish-heading h2 {
+    font-size: 14px;
+  }
+
+  .dish-description {
+    font-size: 12px;
+  }
+
+  .dish-price {
+    font-size: 13px;
+  }
+
+  .dish-image {
+    width: 85px;
+    height: 95px;
+  }
+
+  .dish-calories {
+    grid-column: 1;
+    grid-row: 2;
+    text-align: left;
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .dish-details {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .quantity-control p {
+    color: white;
+    font-size: 14px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .dish-image {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
